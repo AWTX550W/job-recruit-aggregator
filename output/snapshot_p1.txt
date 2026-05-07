@@ -1,0 +1,767 @@
+- generic
+  - generic [ref=e13] clickable [cursor:pointer]
+    - image
+  - generic
+    - generic [ref=e23] clickable [cursor:pointer]
+      - image
+      - alert
+        - marquee
+          - StaticText "5月7日新东方线上双选会"
+    - generic
+      - paragraph [ref=e145] clickable [cursor:pointer]
+        - image
+        - StaticText " 重庆电讯职业学院·阳同学：你好"
+      - paragraph [ref=e146] clickable [cursor:pointer]
+        - image
+        - StaticText " 清华大学·同同学：你好"
+      - paragraph [ref=e147] clickable [cursor:pointer]
+        - image
+        - StaticText " 华东师范大学·诸同学：@新东方 老师请问上海这边有暑期实习的岗位吗"
+      - paragraph [ref=e148] clickable [cursor:pointer]
+        - image
+        - StaticText " 凤庆职业教育中心。·同同学：你好"
+      - paragraph [ref=e149] clickable [cursor:pointer]
+        - image
+        - StaticText " 河北美术学院·同同学：可以线上面试吗[哈哈]"
+      - paragraph [ref=e150] clickable [cursor:pointer]
+        - image
+        - StaticText " 伦敦大学国王学院·同同学：？"
+      - paragraph [ref=e151] clickable [cursor:pointer]
+        - image
+        - StaticText " 浙江农林大学·冯同学：@新东方 新东方全职托福教师-不坐班 有学历要求吗"
+      - paragraph [ref=e152] clickable [cursor:pointer]
+        - image
+        - StaticText " 河北美术学院·同同学：@新东方 看看我"
+      - paragraph [ref=e153] clickable [cursor:pointer]
+        - image
+        - StaticText " 郑州工商学院·娄同学：@新东方 新东方春季班课助教"
+      - paragraph [ref=e154] clickable [cursor:pointer]
+        - image
+        - StaticText " 江苏财经职业技术学院·刘同学：@新东方 新东方春季班课助教"
+      - paragraph [ref=e155] clickable [cursor:pointer]
+        - image
+        - StaticText " 长春人文学院·同同学：看看我"
+      - paragraph [ref=e156] clickable [cursor:pointer]
+        - image
+        - StaticText " 长春人文学院·同同学：已投递简历"
+      - paragraph [ref=e157] clickable [cursor:pointer]
+        - image
+        - StaticText " 杜伦大学·陈同学：看看我"
+      - paragraph [ref=e158] clickable [cursor:pointer]
+        - image
+        - StaticText " 浙江大学·马同学：看看我"
+      - paragraph [ref=e159] clickable [cursor:pointer]
+        - image
+        - StaticText " 重庆师范大学·李同学：看看我"
+      - paragraph [ref=e160] clickable [cursor:pointer]
+        - image
+        - StaticText " 广州城建职业学院·曹同学：@新东方 还招吗？"
+      - paragraph [ref=e161] clickable [cursor:pointer]
+        - image
+        - StaticText " 山东大学·许同学：是真人吗"
+      - paragraph [ref=e162] clickable [cursor:pointer]
+        - image
+        - StaticText " 金山职业技术学院·同同学：是真人吗"
+      - paragraph [ref=e163] clickable [cursor:pointer]
+        - image
+        - StaticText " 广东环境保护工程职业学院·同同学：是真人吗"
+      - paragraph [ref=e164] clickable [cursor:pointer]
+        - image
+        - StaticText " East China University of Science and Technology·林同学：尊敬的招聘经理： 您好！我叫Gabriella Lim，目前就读于华东理工大学，专业为国际贸易与商"
+      - paragraph [ref=e165] clickable [cursor:pointer]
+        - image
+        - StaticText " 沈阳师范大学·简同学：@新东方 什么时候开始呀"
+      - paragraph [ref=e166] clickable [cursor:pointer]
+        - image
+        - StaticText " 沈阳师范大学·简同学：这是啥"
+      - paragraph [ref=e167] clickable [cursor:pointer]
+        - image
+        - StaticText " 湖北幼儿师范高等专科学校·同同学：hlmu。jj"
+      - paragraph [ref=e168] clickable [cursor:pointer]
+        - image
+        - StaticText " 淮北师范大学·周同学：hi"
+      - paragraph [ref=e169] clickable [cursor:pointer]
+        - image
+        - StaticText " 新疆财经大学·任同学：@新东方 HR您好！"
+      - paragraph [ref=e170] clickable [cursor:pointer]
+        - image
+        - StaticText " 江西工程学院·同同学：@新东方 有人吗"
+      - paragraph [ref=e171] clickable [cursor:pointer]
+        - image
+        - StaticText " 成都银杏酒店管理学院·黄同学：老师你好👋"
+      - paragraph [ref=e172] clickable [cursor:pointer]
+        - image
+        - StaticText " Tianjin University·同同学：Im looking for Job ( Full / Part ) time"
+      - paragraph [ref=e173] clickable [cursor:pointer]
+        - image
+        - StaticText " Tianjin University·同同学：Hello"
+      - paragraph [ref=e174] clickable [cursor:pointer]
+        - image
+        - StaticText " 驻马店职业技术学院·肖同学：？"
+- generic
+  - link [ref=e24]
+  - list
+    - listitem [level=1]
+      - link "首页" [ref=e130]
+    - listitem [level=1]
+      - link "校招" [ref=e131]
+    - listitem [level=1]
+      - link "留学生" [ref=e132]
+    - listitem [level=1]
+      - link "实习僧TV" [ref=e133]
+        - StaticText "实习僧TV"
+    - listitem [level=1]
+      - link "实习僧教育" [ref=e134]
+    - listitem [level=1]
+      - link "职位百科" [ref=e135]
+        - StaticText "职位百科"
+  - generic
+    - link "企业入口" [ref=e109]
+    - generic
+      - StaticText " "
+      - generic [ref=e136] clickable [cursor:pointer]
+        - StaticText "登录/注册"
+- generic
+  - generic [ref=e14] clickable [cursor:pointer]
+    - StaticText "实习"
+  - generic [ref=e15] clickable [cursor:pointer]
+    - StaticText "校招"
+  - generic [ref=e16] clickable [cursor:pointer]
+    - StaticText "公司"
+- generic
+  - generic
+    - StaticText "南京"
+    - StaticText ""
+  - textbox "请输入期望的实习岗位、公司" [ref=e17]: Python
+    - StaticText "Python"
+  - generic [ref=e18] clickable [cursor:pointer]
+    - StaticText "搜索"
+- generic
+  - StaticText "相关搜索："
+  - generic
+    - generic [ref=e25] clickable [cursor:pointer]
+      - StaticText "云计算/大数据 "
+    - generic [ref=e26] clickable [cursor:pointer]
+      - StaticText "python开发实习生"
+    - generic [ref=e27] clickable [cursor:pointer]
+      - StaticText "python实习"
+    - generic [ref=e28] clickable [cursor:pointer]
+      - StaticText "python爬虫"
+    - generic [ref=e29] clickable [cursor:pointer]
+      - StaticText "openstack"
+    - generic [ref=e30] clickable [cursor:pointer]
+      - StaticText "iOS"
+- generic
+  - list
+    - listitem [level=1]
+      - LabelText
+        - StaticText "实习区域："
+      - StaticText "不限"
+    - listitem [level=1]
+      - LabelText
+        - StaticText "实习月份："
+      - StaticText "不限"
+    - listitem [level=1]
+      - LabelText
+        - StaticText "每周几天："
+      - StaticText "不限"
+    - listitem [level=1]
+      - LabelText
+        - StaticText "学历要求："
+      - StaticText "不限"
+    - listitem [level=1]
+      - LabelText
+        - StaticText "转正机会："
+      - StaticText "不限"
+    - listitem [level=1]
+      - LabelText
+        - StaticText "企业筛选："
+      - StaticText "不限"
+  - LabelText
+    - StaticText "实习区域："
+  - generic
+    - generic [ref=e31] clickable [cursor:pointer]
+      - StaticText "不限"
+    - generic [ref=e32] clickable [cursor:pointer]
+      - StaticText "玄武区"
+    - generic [ref=e33] clickable [cursor:pointer]
+      - StaticText "秦淮区"
+    - generic [ref=e34] clickable [cursor:pointer]
+      - StaticText "鼓楼区"
+    - generic [ref=e35] clickable [cursor:pointer]
+      - StaticText "建邺区"
+    - generic [ref=e36] clickable [cursor:pointer]
+      - StaticText "栖霞区"
+    - generic [ref=e37] clickable [cursor:pointer]
+      - StaticText "雨花台区"
+    - generic [ref=e38] clickable [cursor:pointer]
+      - StaticText "江宁区"
+    - generic [ref=e39] clickable [cursor:pointer]
+      - StaticText "浦口区"
+    - generic [ref=e40] clickable [cursor:pointer]
+      - StaticText "六合区"
+    - generic [ref=e41] clickable [cursor:pointer]
+      - StaticText "溧水区"
+    - generic [ref=e42] clickable [cursor:pointer]
+      - StaticText "高淳区"
+  - LabelText
+    - StaticText "实习月份："
+  - generic
+    - generic [ref=e43] clickable [cursor:pointer]
+      - StaticText "不限"
+    - generic [ref=e44] clickable [cursor:pointer]
+      - StaticText "一月"
+    - generic [ref=e45] clickable [cursor:pointer]
+      - StaticText "两月"
+    - generic [ref=e46] clickable [cursor:pointer]
+      - StaticText "三月"
+    - generic [ref=e47] clickable [cursor:pointer]
+      - StaticText "三月以上"
+  - LabelText
+    - StaticText "每周几天："
+  - generic
+    - generic [ref=e48] clickable [cursor:pointer]
+      - StaticText "不限"
+    - generic [ref=e49] clickable [cursor:pointer]
+      - StaticText "一天"
+    - generic [ref=e50] clickable [cursor:pointer]
+      - StaticText "两天"
+    - generic [ref=e51] clickable [cursor:pointer]
+      - StaticText "三天"
+    - generic [ref=e52] clickable [cursor:pointer]
+      - StaticText "四天"
+    - generic [ref=e53] clickable [cursor:pointer]
+      - StaticText "五天"
+    - generic [ref=e54] clickable [cursor:pointer]
+      - StaticText "六天及以上"
+  - LabelText
+    - StaticText "学历要求："
+  - generic
+    - generic [ref=e55] clickable [cursor:pointer]
+      - StaticText "不限"
+    - generic [ref=e56] clickable [cursor:pointer]
+      - StaticText "大专"
+    - generic [ref=e57] clickable [cursor:pointer]
+      - StaticText "本科"
+    - generic [ref=e58] clickable [cursor:pointer]
+      - StaticText "硕士"
+    - generic [ref=e59] clickable [cursor:pointer]
+      - StaticText "博士"
+  - LabelText
+    - StaticText "转正机会："
+  - generic
+    - generic [ref=e60] clickable [cursor:pointer]
+      - StaticText "不限"
+    - generic [ref=e61] clickable [cursor:pointer]
+      - StaticText "提供转正"
+    - generic [ref=e62] clickable [cursor:pointer]
+      - StaticText "不提供转正"
+    - generic [ref=e63] clickable [cursor:pointer]
+      - StaticText "面议"
+  - LabelText
+    - StaticText "企业筛选："
+  - generic
+    - generic [ref=e64] clickable [cursor:pointer]
+      - StaticText "不限"
+    - generic [ref=e65] clickable [cursor:pointer]
+      - StaticText "知名企业"
+    - generic [ref=e66] clickable [cursor:pointer]
+      - StaticText "互联网300强"
+  - generic [ref=e19] clickable [cursor:pointer]
+    - StaticText ""
+  - generic [ref=e20] clickable [cursor:pointer]
+    - StaticText "清空"
+- generic
+  - generic
+    - LabelText
+      - StaticText "排序方式："
+    - generic [ref=e67] clickable [cursor:pointer]
+      - StaticText "默认"
+    - generic [ref=e68] clickable [cursor:pointer]
+      - StaticText "最新"
+  - generic
+    - LabelText
+      - StaticText "日薪："
+    - generic
+      - textbox "请选择" [ref=e137]: 不限
+        - StaticText "不限"
+      - generic [ref=e138] clickable [cursor:pointer]
+        - StaticText ""
+  - generic
+    - LabelText
+      - StaticText "发布时间："
+    - generic
+      - textbox "请选择" [ref=e139]: 不限
+        - StaticText "不限"
+      - generic [ref=e140] clickable [cursor:pointer]
+        - StaticText ""
+  - generic [ref=e21] clickable [cursor:pointer]
+    - StaticText "清空"
+- generic
+  - paragraph
+    - link "开发" [ref=e69]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "南京畅淼" [ref=e110]
+    - paragraph
+      - StaticText "交通/贸易/物流"
+      - StaticText "/-"
+    - link [ref=e70]
+  - generic
+    - generic
+      - StaticText "可转正实习"
+      - StaticText "暑期实习"
+      - StaticText "寒假实习"
+      - StaticText "接受大一大二"
+- generic
+  - paragraph
+    - link "投研开发实习" [ref=e71]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "盛泉恒元" [ref=e111]
+    - paragraph
+      - StaticText "金融/经济/投资/财会"
+      - StaticText "/-"
+    - link [ref=e72]
+  - generic
+    - generic
+      - StaticText "百亿私募"
+      - StaticText "餐补"
+      - StaticText "周末双休"
+    - StaticText "福利待遇优，百亿量化私募，硕博率80%"
+- generic
+  - paragraph
+    - link "机器学习实习" [ref=e73]
+    - StaticText "/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "趋势科技" [ref=e112]
+    - paragraph
+      - StaticText "互联网/游戏/软件"
+      - StaticText "/以上"
+    - link [ref=e74]
+  - generic
+    - generic
+      - StaticText "机器学习"
+      - StaticText "海量数据"
+    - StaticText "干货满满，全球技术团队，纯研发中心，各种技术栈"
+- generic
+  - paragraph
+    - link "实习- 开发" [ref=e75]
+    - StaticText "/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "趋势科技" [ref=e113]
+    - paragraph
+      - StaticText "互联网/游戏/软件"
+      - StaticText "/以上"
+    - link [ref=e76]
+  - generic
+    - StaticText "可转正实习"
+    - StaticText "干货满满，全球技术团队，纯研发中心，各种技术栈"
+- generic
+  - paragraph
+    - link "大模型推理加速实习" [ref=e77]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "地平线" [ref=e114]
+      - image "最佳雇主"
+    - paragraph
+      - StaticText "互联网/游戏/软件"
+      - StaticText "/-"
+    - link [ref=e78]
+  - generic
+    - generic
+      - StaticText "房补"
+      - StaticText "实习津贴"
+      - StaticText "不打卡"
+      - StaticText "免费咖啡"
+      - StaticText "周末双休"
+    - StaticText "丰厚年终奖励，温馨家园，牛人集聚，业界牛人，发展前景广阔，学习机会多，薪酬补贴，氛围欢快"
+- generic
+  - paragraph
+    - link "量化数据开发实习" [ref=e79]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "全国"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "智融信达" [ref=e115]
+    - paragraph
+      - StaticText "金融/经济/投资/财会"
+      - StaticText "/-"
+    - link [ref=e80]
+  - generic
+    - generic
+      - StaticText "可转正"
+      - StaticText "可转正实习"
+    - StaticText "团队有活力，技术，金融投资"
+- generic
+  - paragraph
+    - link "全栈开发实习" [ref=e81]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "博西家电 B/S/H/" [ref=e116]
+      - image "最佳雇主"
+    - paragraph
+      - StaticText "汽车/机械/制造"
+      - StaticText "/以上"
+    - link [ref=e82]
+  - generic
+    - StaticText "世界500强"
+    - StaticText "世界500强，管理规范，专业培训，弹性工作，免费班车，公司食堂"
+- generic
+  - paragraph
+    - link "后实习" [ref=e83]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "国准数据" [ref=e117]
+    - paragraph
+      - StaticText "电子/通信/硬件"
+      - StaticText "/-"
+    - link [ref=e84]
+  - generic
+    - StaticText "接受大一大二"
+    - StaticText "数据分析，数据采集、加，软件开发"
+- generic
+  - paragraph
+    - link "区块链后开发" [ref=e85]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "Web3" [ref=e118]
+    - paragraph
+      - StaticText "互联网/游戏/软件"
+      - StaticText "/少于"
+    - link [ref=e86]
+  - generic
+    - generic
+      - StaticText "可转正实习"
+      - StaticText "暑期实习"
+      - StaticText "寒假实习"
+      - StaticText "留学生实习"
+    - StaticText "高科技，互联网，区块链，电商，NFT"
+- generic
+  - paragraph
+    - link "实习" [ref=e87]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "全国"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "云南省医药" [ref=e119]
+    - paragraph
+      - StaticText "快消/百货/批发/零售"
+      - StaticText "/-"
+    - link [ref=e88]
+  - generic
+    - generic
+      - StaticText "远程实习"
+      - StaticText "可转正实习"
+      - StaticText "暑期实习"
+      - StaticText "寒假实习"
+      - StaticText "接受大一大二"
+      - StaticText "留学生实习"
+    - StaticText "舒适环境，提供实习证明，美味三餐，实习机会好"
+- generic
+  - paragraph
+    - link "//后开发实习" [ref=e89]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "Web3" [ref=e120]
+    - paragraph
+      - StaticText "互联网/游戏/软件"
+      - StaticText "/少于"
+    - link [ref=e90]
+  - generic
+    - generic
+      - StaticText "可转正实习"
+      - StaticText "暑期实习"
+      - StaticText "寒假实习"
+      - StaticText "接受大一大二"
+      - StaticText "留学生实习"
+    - StaticText "高科技，互联网，区块链，电商，NFT"
+- generic
+  - paragraph
+    - link "实习岗位" [ref=e91]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "柯基数据" [ref=e121]
+    - paragraph
+      - StaticText "互联网/游戏/软件"
+      - StaticText "/-"
+    - link [ref=e92]
+  - generic
+    - generic
+      - StaticText "五险一金"
+      - StaticText "免费零食饮料"
+      - StaticText "周末双休"
+    - StaticText "双休& 五险一金，丰富员工活动"
+- generic
+  - paragraph
+    - link "/-实施/开发（业方向）" [ref=e93]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "锦维科技" [ref=e122]
+    - paragraph
+      - StaticText "互联网/游戏/软件"
+      - StaticText "/少于"
+    - link [ref=e94]
+  - generic
+    - generic
+      - StaticText "一对一导师"
+      - StaticText "周末双休"
+- generic
+  - paragraph
+    - link "测试开发实习" [ref=e95]
+    - StaticText "/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "趋势科技" [ref=e123]
+    - paragraph
+      - StaticText "互联网/游戏/软件"
+      - StaticText "/以上"
+    - link [ref=e96]
+  - generic
+    - generic
+      - StaticText "Python"
+      - StaticText "自动化测试"
+      - StaticText "全球技术团队"
+      - StaticText "纯研发中心"
+    - StaticText "干货满满，全球技术团队，纯研发中心，各种技术栈"
+- generic
+  - paragraph
+    - link "后实习" [ref=e97]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "全国"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "鹏博士电信传媒集团股份有限公司（北京）" [ref=e124]
+    - paragraph
+      - StaticText "电子/通信/硬件"
+      - StaticText "/-"
+    - link [ref=e98]
+  - generic
+    - generic
+      - StaticText "远程实习"
+      - StaticText "可转正实习"
+- generic
+  - paragraph
+    - link "医疗实习" [ref=e99]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "普惠恒丰" [ref=e125]
+    - paragraph
+      - StaticText "互联网/游戏/软件"
+      - StaticText "/-"
+    - link [ref=e100]
+  - generic
+    - generic
+      - StaticText "地铁周边"
+      - StaticText "可远程实习"
+      - StaticText "提供实习证明"
+    - StaticText "定向培养，提升个人能力，团队氛围棒，工作有挑战，成长迅速，发展前景良好"
+- generic
+  - paragraph
+    - link "  战略实习——供应链领域" [ref=e101]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "博西家电 B/S/H/" [ref=e126]
+      - image "最佳雇主"
+    - paragraph
+      - StaticText "汽车/机械/制造"
+      - StaticText "/以上"
+    - link [ref=e102]
+  - generic
+    - generic
+      - StaticText "战略实习"
+      - StaticText "世界500强"
+      - StaticText "转正机会"
+    - StaticText "世界500强，管理规范，专业培训，弹性工作，免费班车，公司食堂"
+- generic
+  - paragraph
+    - link " 研发实习" [ref=e103]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "华晨宝马" [ref=e127]
+      - image "最佳雇主"
+    - paragraph
+      - StaticText "汽车/机械/制造"
+      - StaticText "/以上"
+    - link [ref=e104]
+  - generic
+    - StaticText "不打卡"
+- generic
+  - paragraph
+    - link "图像算法实习" [ref=e105]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "南京"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "南京畅淼" [ref=e128]
+    - paragraph
+      - StaticText "交通/贸易/物流"
+      - StaticText "/-"
+    - link [ref=e106]
+  - generic
+    - generic
+      - StaticText "可转正实习"
+      - StaticText "寒假实习"
+      - StaticText "暑期实习"
+      - StaticText "零基础实习"
+      - StaticText "实习津贴"
+- generic
+  - paragraph
+    - link "算法" [ref=e107]
+    - StaticText "-/天"
+  - paragraph
+    - StaticText "全国"
+    - StaticText "| 天/周 | 个月"
+  - generic
+    - paragraph
+      - link "Flow++" [ref=e129]
+    - paragraph
+      - StaticText "互联网/游戏/软件"
+      - StaticText "/-"
+    - link [ref=e108]
+  - generic
+    - generic
+      - StaticText "可转正实习"
+      - StaticText "寒假实习"
+      - StaticText "留学生实习"
+      - StaticText "免费咖啡"
+    - StaticText "发展无上限，学习平台广，追求极致，直接参与项目，技术驱动，丰富的下午茶，大数据与安全"
+- button "" [disabled, ref=e2]
+  - StaticText ""
+- list
+  - listitem [level=1]
+    - StaticText "1"
+  - listitem [level=1, ref=e22] clickable [cursor:pointer]
+    - StaticText "2"
+- button "" [ref=e3]
+  - StaticText ""
+- generic
+  - generic
+    - generic
+      - StaticText "产品服务"
+      - link "找实习" [ref=e175]
+      - link "找校招" [ref=e176]
+      - link "看空宣" [ref=e177]
+    - generic
+      - StaticText "旗下产品"
+      - link "实习僧" [ref=e178]
+      - link "实习僧TV" [ref=e179]
+      - link "实习僧题库" [ref=e180]
+      - link "职场说" [ref=e181]
+    - generic
+      - StaticText "关于我们"
+      - link "了解我们" [ref=e182]
+      - link "加入我们" [ref=e183]
+      - link "免责声明" [ref=e184]
+    - generic
+      - StaticText "联系我们"
+      - link "实习僧公众号" [ref=e185]
+      - link "客户服务" [ref=e186]
+      - generic
+        - link "商务合作" [ref=e187]
+  - generic
+    - generic
+      - StaticText "©2015-2026 实习僧|"
+      - link "蜀ICP备13010980号" [ref=e143]
+      - StaticText "|联系我们："
+      - link "sxs@shixiseng.com" [ref=e144]
+    - StaticText "成都萌想科技有限责任公司版权所有 中国专注实习、校招垂直招聘平台"
+    - link "川公网安备 51019002001179号" [ref=e141]
+      - StaticText "川公网安备 51019002001179号"
+    - link "经营资质" [ref=e142]
+      - StaticText "经营资质"
+- generic
+  - link "短信登录" [ref=e4]
+  - link "密码登录" [ref=e5]
+  - link "微博登录" [ref=e6]
+  - link "QQ登录" [ref=e7]
+  - image [ref=e8] clickable [cursor:pointer]
+- generic
+  - generic [ref=e9] clickable [cursor:pointer, onclick]
+  - generic [ref=e10] clickable [cursor:pointer, onclick]
+  - generic [ref=e11] clickable [cursor:pointer, onclick]
+  - generic [ref=e12] clickable [cursor:pointer, onclick]
+- Iframe [ref=e1]
+  - generic
+    - StaticText "安全验证"
+    - generic
+      - LayoutTable
+        - image
+      - LayoutTable
+        - StaticText "返回"
+    - option [ref=e188]
+    - generic
+      - StaticText "拖动下方滑块完成拼图"
+      - generic
+      - generic
+        - LayoutTable
+          - image "feedback"
+          - image "refresh"
+        - LayoutTable

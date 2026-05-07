@@ -1,0 +1,12 @@
+{
+  "cities": ["南京", "苏州", "上海"],
+  "minSalary": 100,
+  "avoidKeywords": ["外包", "培训", "销售", "保险", "中介"],
+  "preferKeywords": ["AI", "自动化", "机器学习", "后端", "全栈", "Python", "数据分析"],
+  "blacklistCompanies": [],
+  "educationRequirement": "本科",
+  "salaryRange": {
+    "min": 100,
+    "max": 500
+  }
+}

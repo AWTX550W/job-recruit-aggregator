@@ -1,0 +1,15 @@
+{
+  "name": "job-recruit-aggregator",
+  "version": "1.0.0",
+  "description": "职位聚合 + 投递进度管理自动化系统",
+  "type": "module",
+  "scripts": {
+    "scrape": "node job_scraper.js"
+  },
+  "keywords": ["job", "scraper", "automation", "internship"],
+  "author": "AWTX550W",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/mcp": "^1.0.0"
+  }
+}
