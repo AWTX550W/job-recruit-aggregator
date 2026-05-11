@@ -6,10 +6,16 @@
   "scripts": {
     "scrape": "node job_scraper.js"
   },
-  "keywords": ["job", "scraper", "automation", "internship"],
+  "keywords": [
+    "job",
+    "scraper",
+    "automation",
+    "internship"
+  ],
   "author": "AWTX550W",
   "license": "MIT",
   "dependencies": {
-    "@anthropic-ai/mcp": "^1.0.0"
-  }
+    "playwright": "^1.49.0"
+  },
+  "main": "job_scraper.js"
 }

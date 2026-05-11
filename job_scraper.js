@@ -1,173 +1,82 @@
-/**
- * Job Recruit Aggregator - 职位聚合抓取器
- * 基于 agent-browser MCP 工具
- * 
- * 使用方法:
- * 1. npm install @anthropic-ai/mcp (如需要)
- * 2. 修改 executablePath 为本机路径
- * 3. node job_scraper.js
- */
+// job_scraper.js - 实习僧职位抓取 + 筛选 + 导出 CSV
+// 使用 Playwright 真实抓取，替代原伪代码版本
 
-import { McpHub } from "@anthropic-ai/mcp/hub.js";
+import { chromium } from 'playwright';
+import fs from 'fs';
+import path from 'path';
 
-// ============== 配置区 ==============
+// ============== 配置 ==============
 const CONFIG = {
-  // 浏览器路径 - 修改为你的实际路径
-  executablePath: "C:\\Users\\Lenovo\\.workbuddy\\binaries\\node\\node-v18.19.0-win-x64\\agent-browser\\dist\\index.exe",
-  
-  // 目标 URL
-  urls: {
-    shixiseng: "https://www.shixiseng.com/interns?keyword=Python&city=南京",
-    // boss: "https://www.zhipin.com/web/gepp/job?query=Python&city=101190200",
-  },
-  
-  // 截图保存路径
-  screenshotPath: "./output/screenshots/"
+  // 目标城市 + 关键词组合
+  searches: [
+    { keyword: 'Python', city: '南京' },
+    { keyword: 'Python', city: '苏州' },
+    { keyword: 'Python', city: '上海' },
+    { keyword: 'AI', city: '南京' },
+    { keyword: 'AI', city: '苏州' },
+    { keyword: 'AI', city: '上海' },
+  ],
+  baseUrl: 'https://www.shixiseng.com/interns',
+  outputPath: './output/job_tracker.csv',
+  screenshotPath: './output/screenshots/',
 };
 
-// 筛选配置
-const FILTER_CONFIG = {
-  cities: ["南京", "苏州", "上海"],           // 目标城市
-  minSalary: 100,                           // 最低日薪（元/天）
-  avoidKeywords: ["外包", "培训", "销售"],   // 避坑关键词
-  preferKeywords: ["AI", "自动化", "机器学习", "后端", "全栈"], // 加分关键词
+const FILTER = {
+  minSalary: 100,                      // 最低日薪（元/天）
+  avoidKeywords: ['外包', '培训', '销售', '保险', '中介'],
+  preferKeywords: ['AI', '自动化', '机器学习', '后端', '全栈', 'Python', '数据分析'],
 };
 
-// 职位状态枚举
 const JOB_STATUS = {
-  NEW: "待投递",
-  APPLIED: "已投递",
-  REPLIED: "已回复",
-  REJECTED: "已拒绝",
+  NEW: '待投递',
+  APPLIED: '已投递',
+  REPLIED: '已回复',
+  REJECTED: '已拒绝',
 };
 
 // ============== 工具函数 ==============
 
-/**
- * 解析职位列表（从 snapshot DOM）
- * 注意：薪资部分可能有图标字体乱码，建议配合截图使用
- */
-function parseJobList(snapshotText) {
-  const jobs = [];
-  const lines = snapshotText.split("\n");
-  
-  // 职位条目通常在 link [ref=eXX] 后面
-  // 格式: - link "职位名" [ref=eXX]
-  //       - StaticText "薪资"
-  //       - StaticText "城市 | 天/周 | 月"
-  //       - link "公司名" [ref=eXX]
-  
-  let currentJob = null;
-  
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    
-    // 匹配职位链接
-    const jobMatch = line.match(/^\s*-\s*link\s+"([^"]+)"\s*\[ref=e(\d+)\]$/);
-    if (jobMatch && !line.includes("img")) {
-      if (currentJob) {
-        jobs.push(currentJob);
-      }
-      currentJob = {
-        title: jobMatch[1].replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, ""), // 清理乱码
-        ref: jobMatch[2],
-        platform: "实习僧",
-        city: "",
-        salary: "",
-        company: "",
-        industry: "",
-        daysPerWeek: "",
-        duration: "",
-        tags: [],
-        link: "",
-        status: JOB_STATUS.NEW,
-        score: 0,
-        created_at: new Date().toISOString()
-      };
-    }
-    
-    // 匹配薪资
-    if (currentJob && line.includes("StaticText") && line.match(/\d+\s*-\s*\d+/)) {
-      const salaryMatch = line.match(/([\d\?]+)\s*-\s*([\d\?]+)\s*[\/元天]/);
-      if (salaryMatch) {
-        currentJob.salary = `${salaryMatch[1]}-${salaryMatch[2]}/天`;
-      }
-    }
-    
-    // 匹配城市信息
-    if (currentJob && (line.includes("南京") || line.includes("苏州") || line.includes("上海"))) {
-      const cityMatch = line.match(/(南京|苏州|上海|全国)/);
-      if (cityMatch) {
-        currentJob.city = cityMatch[1];
-      }
-    }
-    
-    // 匹配公司
-    const companyMatch = line.match(/^\s*-\s*link\s+"([^"]+)"\s*\[ref=e(\d+)\]\s*$/);
-    if (companyMatch && currentJob && !currentJob.company) {
-      currentJob.company = companyMatch[1];
-    }
-  }
-  
-  if (currentJob) {
-    jobs.push(currentJob);
-  }
-  
-  return jobs;
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-/**
- * 过滤职位
- */
-function filterJobs(jobs, config) {
-  return jobs.filter(job => {
-    // 城市过滤
-    if (config.cities.length > 0 && !config.cities.includes(job.city)) {
-      return false;
-    }
-    
-    // 避坑关键词
-    const avoid = config.avoidKeywords.some(kw => 
-      job.title.includes(kw) || job.company.includes(kw)
-    );
-    if (avoid) return false;
-    
-    // 薪资过滤（如果有解析到）
-    if (job.salary && job.salary.includes("?")) {
-      // 有乱码，跳过薪资过滤
-    }
-    
-    return true;
-  });
+function parseSalary(salaryText) {
+  // 解析薪资文本，返回数字（元/天）
+  if (!salaryText) return 0;
+  const match = salaryText.match(/(\d+)\s*-\s*(\d+)/);
+  if (match) {
+    return parseInt(match[1]);
+  }
+  return 0;
 }
 
-/**
- * 计算职位匹配分数
- */
-function scoreJob(job, config) {
+function scoreJob(job) {
   let score = 0;
-  
-  // 加分关键词
-  config.preferKeywords.forEach(kw => {
-    if (job.title.includes(kw)) score += 10;
+  FILTER.preferKeywords.forEach(kw => {
+    if (job.title.includes(kw) || job.tags.some(t => t.includes(kw))) {
+      score += 10;
+    }
   });
-  
-  // 薪资加分
-  const salaryMatch = job.salary.match(/(\d+)/);
-  if (salaryMatch) {
-    score += Math.min(parseInt(salaryMatch[1]) / 10, 20);
+  if (job.salaryNum > 0) {
+    score += Math.min(Math.floor(job.salaryNum / 10), 20);
   }
-  
-  job.score = Math.round(score);
-  return job;
+  // 城市加分（上海 > 苏州 > 南京）
+  const cityScore = { '上海': 5, '苏州': 3, '南京': 1 };
+  score += cityScore[job.city] || 0;
+  return score;
 }
 
-/**
- * 导出到 Excel（使用 openpyxl 或 xlsxwriter）
- * 或者导出为 CSV（无需额外依赖）
- */
+function filterJob(job) {
+  // 城市过滤
+  if (!['南京', '苏州', '上海'].includes(job.city)) return false;
+  // 避坑关键词
+  const allText = job.title + job.company + job.tags.join('');
+  if (FILTER.avoidKeywords.some(kw => allText.includes(kw))) return false;
+  return true;
+}
+
 function exportToCSV(jobs, filepath) {
-  const headers = ["平台", "职位", "公司", "城市", "薪资", "链接", "状态", "标签", "匹配分", "抓取时间"];
+  const headers = ['平台', '职位', '公司', '城市', '薪资', '链接', '状态', '标签', '匹配分', '抓取时间'];
   const rows = jobs.map(j => [
     j.platform,
     j.title,
@@ -176,106 +85,165 @@ function exportToCSV(jobs, filepath) {
     j.salary,
     j.link,
     j.status,
-    j.tags.join(" | "),
+    j.tags.join('|'),
     j.score,
-    j.created_at
+    j.created_at,
   ]);
-  
+
   const csv = [headers, ...rows]
-    .map(row => row.map(cell => `"${cell}"`).join(","))
-    .join("\n");
-  
-  const fs = require("fs");
-  fs.writeFileSync(filepath, "\uFEFF" + csv, "utf8"); // BOM for Excel
+    .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+    .join('\n');
+
+  const dir = path.dirname(filepath);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+
+  // BOM for Excel UTF-8
+  fs.writeFileSync(filepath, '\uFEFF' + csv, 'utf8');
   console.log(`已导出 ${jobs.length} 条职位到 ${filepath}`);
 }
 
-// ============== 浏览器操作（通过 MCP）==============
+// ============== 主抓取逻辑 ==============
 
-/**
- * 初始化浏览器
- */
-async function initBrowser() {
-  console.log("初始化浏览器...");
-  const hub = new McpHub();
-  await hub.connect();
-  return hub;
-}
+async function scrapeShixiseng(page, keyword, city) {
+  const url = `${CONFIG.baseUrl}?keyword=${encodeURIComponent(keyword)}&city=${encodeURIComponent(city)}`;
+  console.log(`  抓取: ${keyword} @ ${city}`);
 
-/**
- * 抓取实习僧职位
- */
-async function scrapeShixiseng(hub) {
-  console.log("抓取实习僧...");
-  
-  // 1. 打开页面
-  await hub.browser.navigate(CONFIG.urls.shixiseng);
-  await hub.browser.wait(3000);
-  
-  // 2. 截图
-  await hub.browser.screenshot({
-    path: `${CONFIG.screenshotPath}shixiseng_search.png`
-  });
-  
-  // 3. 获取 DOM 快照
-  const snapshot = await hub.browser.snapshot();
-  console.log("DOM 快照已获取");
-  
-  // 4. 解析职位
-  const jobs = parseJobList(snapshot);
-  console.log(`解析到 ${jobs.length} 个职位`);
-  
-  // 5. 过滤和打分
-  const filteredJobs = filterJobs(jobs, FILTER_CONFIG);
-  const scoredJobs = filteredJobs.map(j => scoreJob(j, FILTER_CONFIG));
-  
-  // 6. 按分数排序
-  scoredJobs.sort((a, b) => b.score - a.score);
-  
-  return scoredJobs;
+  try {
+    await page.goto(url, { timeout: 30000, waitUntil: 'networkidle' });
+    // 等待职位卡片加载（实习僧真实选择器）
+    await page.waitForSelector('.intern-card', { timeout: 10000 }).catch(() => {});
+    await sleep(2000);
+
+    // 截图（可选）
+    const screenshotDir = CONFIG.screenshotPath;
+    if (!fs.existsSync(screenshotDir)) {
+      fs.mkdirSync(screenshotDir, { recursive: true });
+    }
+    await page.screenshot({ path: `${screenshotDir}${keyword}_${city}.png` });
+
+    // 解析职位列表
+    const jobs = await page.evaluate(() => {
+      const results = [];
+      // 实习僧的职位卡片选择器（根据实际页面结构调整）
+      const cards = document.querySelectorAll('.position-list li, .job-list li, .intern-item, [class*="job"], [class*="position"]');
+
+      cards.forEach(card => {
+        try {
+          const titleEl = card.querySelector('a[href*="intern"], a[href*="job"], .job-name, .position-name');
+          const companyEl = card.querySelector('.company-name, .ent-name');
+          const salaryEl = card.querySelector('.salary, .pay');
+          const cityEl = card.querySelector('.city, .location');
+          const tagsEls = card.querySelectorAll('.tag, .label');
+
+          if (titleEl) {
+            results.push({
+              title: titleEl.textContent.trim(),
+              link: titleEl.href || '',
+              company: companyEl ? companyEl.textContent.trim() : '',
+              salary: salaryEl ? salaryEl.textContent.trim() : '',
+              city: cityEl ? cityEl.textContent.trim() : '',
+              tags: Array.from(tagsEls).map(t => t.textContent.trim()),
+            });
+          }
+        } catch (e) {
+          // 跳过解析失败的卡片
+        }
+      });
+
+      // 如果上面没拿到，尝试更通用的解析
+      if (results.length === 0) {
+        const links = document.querySelectorAll('a');
+        links.forEach(link => {
+          const text = link.textContent.trim();
+          if (text.length > 2 && text.length < 50 && link.href && link.href.includes('shixiseng')) {
+            results.push({
+              title: text,
+              link: link.href,
+              company: '',
+              salary: '',
+              city: '',
+              tags: [],
+            });
+          }
+        });
+      }
+
+      return results;
+    });
+
+    console.log(`  解析到 ${jobs.length} 个职位`);
+    return jobs;
+  } catch (e) {
+    console.error(`  抓取失败 (${keyword}@${city}):`, e.message);
+    return [];
+  }
 }
 
 // ============== 主流程 ==============
 
 async function main() {
-  try {
-    // 确保输出目录存在
-    const fs = require("fs");
-    if (!fs.existsSync(CONFIG.screenshotPath)) {
-      fs.mkdirSync(CONFIG.screenshotPath, { recursive: true });
-    }
-    
-    // 初始化
-    const hub = await initBrowser();
-    
-    // 抓取各平台
-    let allJobs = [];
-    
-    // 实习僧
-    try {
-      const shixisengJobs = await scrapeShixiseng(hub);
-      allJobs = allJobs.concat(shixisengJobs);
-    } catch (e) {
-      console.error("实习僧抓取失败:", e.message);
-    }
-    
-    // 输出结果
-    console.log(`\n共抓取 ${allJobs.length} 个有效职位`);
-    
-    // 导出
-    exportToCSV(allJobs, "./output/job_tracker.csv");
-    
-    // 关闭
-    await hub.disconnect();
-    
-  } catch (e) {
-    console.error("错误:", e);
+  const browser = await chromium.launch({
+    headless: true,
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+  });
+
+  const context = await browser.newContext({
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    viewport: { width: 1280, height: 720 },
+  });
+  const page = await context.newPage();
+
+  let allJobs = [];
+
+  for (const search of CONFIG.searches) {
+    const jobs = await scrapeShixiseng(page, search.keyword, search.city);
+    allJobs = allJobs.concat(jobs);
+    await sleep(1000); // 礼貌延迟
   }
+
+  await browser.close();
+
+  // 去重（按标题+公司）
+  const seen = new Set();
+  allJobs = allJobs.filter(j => {
+    const key = `${j.title}|${j.company}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+
+  // 补充字段
+  allJobs = allJobs.map(j => {
+    j.platform = '实习僧';
+    j.salaryNum = parseSalary(j.salary);
+    j.status = JOB_STATUS.NEW;
+    j.created_at = new Date().toISOString().split('T')[0];
+    j.score = scoreJob(j);
+    return j;
+  });
+
+  // 过滤
+  allJobs = allJobs.filter(filterJob);
+
+  // 排序
+  allJobs.sort((a, b) => b.score - a.score);
+
+  console.log(`\n共抓取 ${allJobs.length} 个有效职位（去重后）`);
+  allJobs.forEach((j, i) => {
+    console.log(`  #${i + 1} [${j.score}分] ${j.title} @ ${j.company || '?'} (${j.city}) ${j.salary}`);
+  });
+
+  // 导出
+  exportToCSV(allJobs, CONFIG.outputPath);
+
+  return allJobs;
 }
 
-// 如直接运行此脚本
-if (typeof window === "undefined") {
+// 直接运行时执行
+if (process.argv[1] && process.argv[1].endsWith('job_scraper.js')) {
   main().catch(console.error);
 }
 
-export { main, parseJobList, filterJobs, scoreJob, exportToCSV };
+export { main, filterJob, scoreJob, exportToCSV };

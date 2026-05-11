@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Debug / temp files
+debug_*.py
+debug_*.js
+debug_*.html
+debug_*.png
+debug_*.json
+analyze_font.py
+build_decode_map.py
+ocr_decode.py
+test_inner_text.py
+shixiseng_scraper_v4.py
+shixiseng_scraper_v5.py
+*.woff2
+
+# Output temp artifacts
+output/chars/
+output/current_font.woff2
+output/debug_page.*
+output/decode_map.json
+output/real_font_*.woff2
+output/screenshots/
+
+# Python
+__pycache__/
+*.pyc
